@@ -5,4 +5,4 @@
 # print(contents)
 
 with open("my_file.txt", mode="a") as file:
-    file.write("rendi khanki \n")
+    file.write("\n New line add by python")
