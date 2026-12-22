@@ -7,7 +7,7 @@ img = "blank_states_img.gif"
 screen.addshape(img)
 turtle.shape(img)
 ans_state_list = []
-pending_states = []
+
 
 
 
@@ -16,13 +16,18 @@ state_list = data.state.to_list()
 
 while len(ans_state_list) < 50:
     answar_state = screen.textinput(title=f"{len(ans_state_list)} / 50 correct guess", prompt="write your state").title()
+    
+    
     if answar_state == "Exit":
-        for state in state_list:
-            if state not in ans_state_list:
-                pending_states.append(state)
-        print(pending_states)
+        pending_states = [state for state in state_list if state not in ans_state_list]
+        # for state in state_list:
+        #     if state not in ans_state_list:
+        #         pending_states.append(state)
+        new_file = pandas.DataFrame(pending_states)
+        new_file.to_csv("states_to_learn.csv")
 
         break
+    
 
     
 
@@ -36,8 +41,7 @@ while len(ans_state_list) < 50:
         t.write(answar_state)
 
 
-new_file = pandas.DataFrame(pending_states)
-new_file.to_csv("states_to_learn.csv")
+
 
 
 screen.exitonclick()
